@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title id="pageTitle">Крестики-нолики: Умная битва</title>
+    <meta name="description" content="Классическая игра крестики-нолики с красивыми скинами">
+    <meta name="description_en" content="Classic tic-tac-toe game with beautiful skins">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <!-- Yandex Games SDK -->
+    <script async src="/sdk.js"></script>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="brand">Крестики-нолики: Умная битва</div>
+            <div class="coins"><span class="coin-icon">●</span><span id="coinsValue">0</span></div>
+        </header>
+
+        <main class="content">
+            <section id="startMenu" class="start-menu">
+                <div class="menu-content">
+                    <div class="center-coin">●</div>
+                    <h1 class="game-title">Крестики-нолики: Умная битва</h1>
+                    <p class="game-subtitle">Красиво, просто и с призами</p>
+                    <div class="actions">
+                        <button id="startGameBtn" class="btn primary big">Играть</button>
+                        <button id="openShopBtn" class="btn secondary">Магазин</button>
+                    </div>
+                    <div class="center-goodluck">Удачной игры!</div>
+                </div>
+            </section>
+
+            <section id="gameSection" style="display:none;">
+                <div class="controls">
+                    <div class="mode-group" style="display:flex; gap:8px;">
+                        <button class="btn" data-mode="ai-medium">Средний ИИ</button>
+                        <button class="btn" data-mode="ai-hard">Сильный ИИ</button>
+                        <button class="btn" data-mode="pvp">1 на 1</button>
+                    </div>
+                    <div class="actions">
+                        <button id="resetBtn" class="btn">Сброс</button>
+                        <button id="shopBtn" class="btn">Магазин</button>
+                        <button id="backToMenuBtn" class="btn secondary">Меню</button>
+                    </div>
+                </div>
+
+                <div id="statusText" class="status">Ход: X</div>
+                <div id="board" class="board theme-default"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>Удачной игры!</span>
+        </footer>
+    </div>
+
+    <!-- Магазин -->
+    <div id="shopModal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-window">
+            <div class="modal-header">
+                <div class="shop-title">Магазин</div>
+                <button class="icon-btn" data-close>Закрыть</button>
+            </div>
+            <div class="modal-content">
+                <div class="shop-grid" id="shopPieces"></div>
+                <div class="shop-grid" id="shopBoards"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <noscript>
+        <style>
+            body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important; }
+            .noscript-message {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                text-align: center;
+                color: white;
+                font-size: 18px;
+            }
+        </style>
+        <div class="noscript-message">
+            <h2>Крестики-нолики: Умная битва</h2>
+            <p>Для игры требуется JavaScript</p>
+        </div>
+    </noscript>
+</body>
+</html>
+
+
